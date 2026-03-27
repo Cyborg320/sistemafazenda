@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Fazenda - Caixa e Estoque</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <h1>🌾 Sistema Fazenda</h1>
+    <p>Controle de Caixa • Estoque • Relatórios</p>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h2>📌 Dados do Dia</h2>
+
+      <div class="grid">
+        <div class="field">
+          <label>📅 Data:</label>
+          <input type="date" id="dataDia">
+        </div>
+
+        <div class="field">
+          <label>💰 Caixa Inicial (R$):</label>
+          <input type="number" id="caixaInicial" step="0.01" value="0">
+        </div>
+
+        <div class="field">
+          <label>💸 Retirada do Caixa (R$):</label>
+          <input type="number" id="retirada" step="0.01" value="0">
+        </div>
+
+        <div class="field">
+          <label>📝 Motivo da Retirada:</label>
+          <input type="text" id="motivoRetirada" placeholder="Ex: Compra de insumos">
+        </div>
+
+        <div class="field">
+          <label>👤 Responsável Retirada:</label>
+          <input type="text" id="responsavelRetirada" placeholder="Ex: Theo">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🔍 Pesquisa e Categoria</h2>
+
+      <div class="grid">
+        <div class="field">
+          <label>Pesquisar Produto:</label>
+          <input type="text" id="pesquisaProduto" placeholder="Digite o nome do produto...">
+        </div>
+
+        <div class="field">
+          <label>Categoria:</label>
+          <select id="filtroCategoria">
+            <option value="todos">📦 Todas Categorias</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>⚡ Venda Rápida</h2>
+
+      <div class="grid">
+        <div class="field">
+          <label>Produto:</label>
+          <select id="produtoVendaRapida"></select>
+        </div>
+
+        <div class="field">
+          <label>Quantidade:</label>
+          <input type="number" id="quantidadeVendaRapida" value="1" min="1">
+        </div>
+
+        <div class="field">
+          <label>⠀</label>
+          <button class="btn" onclick="adicionarVendaRapida()">➕ Adicionar Venda</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📦 Produtos Vendidos</h2>
+
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Categoria</th>
+              <th>Estoque</th>
+              <th>Custo</th>
+              <th>Preço Venda</th>
+              <th>Qtd Vendida</th>
+              <th>Total</th>
+              <th>Custo Total</th>
+              <th>Lucro</th>
+              <th>Entrada Estoque</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaProdutos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card resumoCard">
+      <h2>📊 Resumo</h2>
+
+      <div class="resumoGrid">
+        <div class="resumoBox">
+          <p>Total Vendido</p>
+          <span>R$ <b id="totalVendido">0.00</b></span>
+        </div>
+
+        <div class="resumoBox">
+          <p>Custo Total</p>
+          <span>R$ <b id="custoTotal">0.00</b></span>
+        </div>
+
+        <div class="resumoBox">
+          <p>Lucro Total</p>
+          <span>R$ <b id="lucroTotal">0.00</b></span>
+        </div>
+
+        <div class="resumoBox">
+          <p>Retirada</p>
+          <span>R$ <b id="retiradaValor">0.00</b></span>
+        </div>
+
+        <div class="resumoBox destaque">
+          <p>Saldo Final</p>
+          <span>R$ <b id="saldoFinalCaixa">0.00</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📌 Ações do Caixa</h2>
+
+      <div class="btnGrid">
+        <button class="btn green" onclick="fecharCaixa()">✅ Fechar Caixa (Travar)</button>
+        <button class="btn yellow" onclick="reabrirCaixa()">🔓 Reabrir Caixa</button>
+        <button class="btn red" onclick="limparDia()">🧹 Limpar Dia</button>
+        <button class="btn blue" onclick="exportarCSV()">📤 Exportar Excel CSV</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📅 Relatórios Automáticos</h2>
+
+      <div class="resumoGrid">
+        <div class="resumoBox">
+          <p>Semana Atual - Total</p>
+          <span>R$ <b id="totalSemana">0.00</b></span>
+        </div>
+
+        <div class="resumoBox">
+          <p>Semana Atual - Lucro</p>
+          <span>R$ <b id="lucroSemana">0.00</b></span>
+        </div>
+
+        <div class="resumoBox">
+          <p>Mês Atual - Total</p>
+          <span>R$ <b id="totalMes">0.00</b></span>
+        </div>
+
+        <div class="resumoBox">
+          <p>Mês Atual - Lucro</p>
+          <span>R$ <b id="lucroMes">0.00</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📦 Histórico de Entrada de Estoque</h2>
+      <div id="historicoEstoque"></div>
+    </section>
+
+    <section class="card">
+      <h2>📚 Histórico de Caixa (Detalhado)</h2>
+
+      <div class="grid">
+        <div class="field">
+          <label>Filtrar por Data:</label>
+          <input type="date" id="filtroDataHistorico">
+        </div>
+
+        <div class="field">
+          <label>⠀</label>
+          <button class="btn" onclick="filtrarHistorico()">🔍 Filtrar</button>
+        </div>
+
+        <div class="field">
+          <label>⠀</label>
+          <button class="btn red" onclick="limparFiltroHistorico()">❌ Limpar Filtro</button>
+        </div>
+      </div>
+
+      <div id="historicoLista"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>📌 Sistema Fazenda - Controle Completo</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
